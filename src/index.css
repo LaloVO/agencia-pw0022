@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Agent Cold Canvas System */
+    --background: 214 23% 91%;        /* #EAEEF3 */
+    --foreground: 214 40% 11%;        /* #0F1A27 */
+
+    --card: 214 23% 91%;
+    --card-foreground: 214 40% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 40% 11%;
+
+    --primary: 214 40% 11%;           /* #0F1A27 navy */
+    --primary-foreground: 214 23% 91%;
+
+    --secondary: 207 28% 55%;         /* #6A96B5 steel */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 16% 88%;
+    --muted-foreground: 207 15% 41%;  /* #5A6A7A */
+
+    --accent: 207 28% 55%;            /* #6A96B5 steel blue */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 207 20% 80%;            /* #C8D2DC */
+    --input: 207 20% 80%;
+    --ring: 207 28% 55%;
+
+    --radius: 0.75rem;
+
+    --shadow-glass: 0 8px 32px rgba(15,26,39,0.06);
+    --shadow-card: 0 4px 20px rgba(15,26,39,0.08);
+
+    --sidebar-background: 214 23% 91%;
+    --sidebar-foreground: 214 40% 11%;
+    --sidebar-primary: 207 28% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 16% 88%;
+    --sidebar-accent-foreground: 214 40% 11%;
+    --sidebar-border: 207 20% 80%;
+    --sidebar-ring: 207 28% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    background-color: #EAEEF3;
+  }
+
+  body {
+    @apply text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    position: relative;
+  }
+
+  /* Grain texture overlay — immersive canvas feel */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: multiply;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans;
+  }
+
+  ::selection {
+    background-color: #6A96B5;
+    color: #fff;
+  }
+}
+
+@layer components {
+  .kin-container {
+    @apply max-w-[88rem] mx-auto px-5 md:px-10 lg:px-16;
+  }
+
+  /* Glass card — Agent frosted style */
+  .kin-glass {
+    @apply backdrop-blur-xl border rounded-3xl;
+    background: rgba(255,255,255,0.52);
+    border-color: rgba(255,255,255,0.72);
+    box-shadow: 0 8px 32px rgba(15,26,39,0.06);
+  }
+
+  /* Hairline separator — no hr, just gradient */
+  .kin-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #C8D2DC 30%, #C8D2DC 70%, transparent);
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Section reveal on scroll */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(48px);
+    transition: opacity 0.85s cubic-bezier(0.2, 1, 0.3, 1), transform 0.85s cubic-bezier(0.2, 1, 0.3, 1);
+  }
+
+  .reveal-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-32px);
+    transition: opacity 0.85s cubic-bezier(0.2, 1, 0.3, 1), transform 0.85s cubic-bezier(0.2, 1, 0.3, 1);
+  }
+
+  .reveal-left.reveal-active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
